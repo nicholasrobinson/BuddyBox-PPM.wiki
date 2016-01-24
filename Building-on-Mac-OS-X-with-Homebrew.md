@@ -7,16 +7,22 @@ The steps for building on Mac OS X are fairly simple, and though I haven't yet b
     $> brew install portaudio
     ```
 
-3. Change BuddyBox-PPM's `Makefile` to point to your copy of portaudio; edit it and swap the line
+3. Change BuddyBox-PPM's `Makefile` to point to your copy of portaudio by making the following changes
+
 
     ```
-    LINK_FLAGS:=/opt/local/lib/libportaudio.a
-    ```
-
-    for the line:
-
-    ```
-    LINK_FLAGS:=/usr/local/opt/portaudio/lib/libportaudio.a
+    CFLAGS:=-Wall
+    CFILES:=$(wildcard src/*.c)
+    OBJS:=$(patsubst src/%.c,objs/%.o,$(CFILES))
+ HEADERS:=$(wildcard src/*.h)
+-INCLUDES:=/opt/local/include
++INCLUDES:=/usr/local/opt/portaudio/include
+ LIBS:=$(wildcard $(OS)/*.a)
+-LINK_FLAGS:=/opt/local/lib/libportaudio.a
++LINK_FLAGS:=/usr/local/opt/portaudio/lib/libportaudio.a
+ 
+ OS:=$(shell uname)
+ ifeq ($(OS),Darwin)
     ```
 
     (I determined this location by replacing `/opt/local` with the output from the command `brew --prefix portaudio`)
